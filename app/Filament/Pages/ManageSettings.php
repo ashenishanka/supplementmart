@@ -56,9 +56,11 @@ class ManageSettings extends Page implements HasForms
             'free_shipping_threshold' => Setting::get('free_shipping_threshold'),
 
             // PayHere
-            'payhere_merchant_id'     => Setting::get('payhere_merchant_id'),
-            'payhere_merchant_secret' => Setting::get('payhere_merchant_secret'),
-            'payhere_mode'            => Setting::get('payhere_mode', 'sandbox'),
+            'payhere_mode'                    => Setting::get('payhere_mode', 'sandbox'),
+            'payhere_sandbox_merchant_id'     => Setting::get('payhere_sandbox_merchant_id'),
+            'payhere_sandbox_merchant_secret' => Setting::get('payhere_sandbox_merchant_secret'),
+            'payhere_live_merchant_id'        => Setting::get('payhere_live_merchant_id'),
+            'payhere_live_merchant_secret'    => Setting::get('payhere_live_merchant_secret'),
 
             // Page content
             'about_tagline'    => Setting::get('about_tagline'),
@@ -129,19 +131,33 @@ class ManageSettings extends Page implements HasForms
                     ]),
 
                 Section::make('PayHere payment gateway')
-                    ->description('Merchant credentials from your PayHere account (payhere.lk → Merchant → API).')
+                    ->description('Get credentials from payhere.lk → Login → Domains & Credentials. Sandbox and Live accounts have separate IDs and secrets.')
                     ->columns(2)
                     ->components([
-                        TextInput::make('payhere_merchant_id')
-                            ->label('Merchant ID'),
-                        TextInput::make('payhere_merchant_secret')
-                            ->label('Merchant secret')
-                            ->password()
-                            ->revealable(),
                         Select::make('payhere_mode')
-                            ->label('Mode')
-                            ->options(['sandbox' => 'Sandbox (testing)', 'live' => 'Live'])
-                            ->required(),
+                            ->label('Active mode')
+                            ->options(['sandbox' => 'Sandbox (testing — no real money)', 'live' => 'Live (real payments)'])
+                            ->required()
+                            ->columnSpanFull()
+                            ->helperText('Switch to Live only when you are ready to accept real payments.'),
+
+                        TextInput::make('payhere_sandbox_merchant_id')
+                            ->label('Sandbox — Merchant ID')
+                            ->helperText('From sandbox.payhere.lk'),
+                        TextInput::make('payhere_sandbox_merchant_secret')
+                            ->label('Sandbox — Merchant Secret')
+                            ->password()
+                            ->revealable()
+                            ->helperText('From sandbox.payhere.lk'),
+
+                        TextInput::make('payhere_live_merchant_id')
+                            ->label('Live — Merchant ID')
+                            ->helperText('From payhere.lk'),
+                        TextInput::make('payhere_live_merchant_secret')
+                            ->label('Live — Merchant Secret')
+                            ->password()
+                            ->revealable()
+                            ->helperText('From payhere.lk'),
                     ]),
 
                 Section::make('Page content')
