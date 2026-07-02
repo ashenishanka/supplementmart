@@ -1,4 +1,5 @@
 <x-layouts.storefront title="Checkout - {{ config('app.name') }}">
+@php $errors ??= new \Illuminate\Support\ViewErrorBag; @endphp
     <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8">
         <h1 class="text-2xl font-bold text-gray-900">Checkout</h1>
 
@@ -30,11 +31,11 @@
               class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
             @csrf
 
-            @if ($errors->has('cart'))
+            @error('cart')
                 <div class="lg:col-span-3 rounded-md bg-red-50 border border-red-200 p-4 text-sm text-red-700">
-                    {{ $errors->first('cart') }}
+                    {{ $message }}
                 </div>
-            @endif
+            @enderror
 
             <div class="lg:col-span-2 space-y-6">
                 {{-- Contact Details --}}
