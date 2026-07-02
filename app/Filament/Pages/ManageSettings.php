@@ -33,6 +33,7 @@ class ManageSettings extends Page implements HasForms
         $this->form->fill([
             'store_name' => Setting::get('store_name', config('app.name')),
             'store_phone' => Setting::get('store_phone'),
+            'store_whatsapp' => Setting::get('whatsapp_number'),
             'store_email' => Setting::get('store_email'),
             'store_address' => Setting::get('store_address'),
             'bank_name' => Setting::get('bank_name'),
@@ -60,6 +61,10 @@ class ManageSettings extends Page implements HasForms
                             ->required(),
                         TextInput::make('store_phone')
                             ->label('Contact phone')
+                            ->tel(),
+                        TextInput::make('store_whatsapp')
+                            ->label('WhatsApp number')
+                            ->helperText('International format without +, e.g. 94771234567')
                             ->tel(),
                         TextInput::make('store_email')
                             ->label('Contact email')
@@ -116,8 +121,10 @@ class ManageSettings extends Page implements HasForms
 
     public function save(): void
     {
+        $keyMap = ['store_whatsapp' => 'whatsapp_number'];
+
         foreach ($this->form->getState() as $key => $value) {
-            Setting::set($key, $value);
+            Setting::set($keyMap[$key] ?? $key, $value);
         }
 
         Notification::make()
