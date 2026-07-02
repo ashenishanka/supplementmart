@@ -82,6 +82,12 @@
                         <dt class="text-gray-500">Shipping</dt>
                         <dd class="font-medium text-gray-900">{{ $order->shipping_fee > 0 ? money($order->shipping_fee) : 'Free' }}</dd>
                     </div>
+                    @if ($order->discount_amount > 0)
+                    <div class="flex justify-between text-emerald-600">
+                        <dt>Discount {{ $order->coupon_code ? "({$order->coupon_code})" : '' }}</dt>
+                        <dd class="font-medium">− {{ money($order->discount_amount) }}</dd>
+                    </div>
+                    @endif
                     <div class="flex justify-between border-t border-gray-200 pt-2 text-base font-semibold text-gray-900">
                         <dt>Total</dt>
                         <dd>{{ money($order->total) }}</dd>

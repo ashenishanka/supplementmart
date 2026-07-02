@@ -3,7 +3,9 @@
 use App\Http\Controllers\Account\OrderController as AccountOrderController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\CouponController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PayHereController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ShopController;
@@ -52,6 +54,13 @@ Route::view('/refund-policy', 'pages.refund-policy')->name('refund-policy');
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
 Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 Route::get('/checkout/confirmation/{orderNumber}', [CheckoutController::class, 'confirmation'])->name('checkout.confirmation');
+
+Route::get('/coupon/validate', [CouponController::class, 'validate'])->name('coupon.validate');
+
+// PayHere — notify is called server-to-server by PayHere (no CSRF)
+Route::post('/payhere/notify', [PayHereController::class, 'notify'])->name('payhere.notify');
+Route::get('/payhere/return/{orderNumber}', [PayHereController::class, 'return'])->name('payhere.return');
+Route::get('/payhere/cancel', [PayHereController::class, 'cancel'])->name('payhere.cancel');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [AccountOrderController::class, 'index'])->name('dashboard');

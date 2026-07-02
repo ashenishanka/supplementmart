@@ -10,17 +10,19 @@ use Illuminate\Support\Str;
 
 #[Fillable([
     'user_id', 'order_number', 'status', 'payment_method', 'payment_status',
-    'subtotal', 'shipping_fee', 'total', 'currency', 'shipping_address',
-    'customer_name', 'customer_email', 'customer_phone', 'notes',
+    'subtotal', 'shipping_fee', 'discount_amount', 'total', 'currency',
+    'shipping_address', 'customer_name', 'customer_email', 'customer_phone',
+    'notes', 'coupon_code',
 ])]
 class Order extends Model
 {
     protected function casts(): array
     {
         return [
-            'subtotal' => 'decimal:2',
-            'shipping_fee' => 'decimal:2',
-            'total' => 'decimal:2',
+            'subtotal'        => 'decimal:2',
+            'shipping_fee'    => 'decimal:2',
+            'discount_amount' => 'decimal:2',
+            'total'           => 'decimal:2',
             'shipping_address' => 'array',
         ];
     }
