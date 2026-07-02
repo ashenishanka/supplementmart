@@ -23,28 +23,44 @@ class ManageSettings extends Page implements HasForms
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCog6Tooth;
 
-    /**
-     * @var array<string, mixed>
-     */
+    /** @var array<string, mixed> */
     public ?array $data = [];
+
+    // Form field name → settings key (only needed when they differ)
+    private const KEY_MAP = [
+        'store_whatsapp' => 'whatsapp_number',
+    ];
 
     public function mount(): void
     {
         $this->form->fill([
-            'store_name' => Setting::get('store_name', config('app.name')),
-            'store_phone' => Setting::get('store_phone'),
+            // Store info
+            'store_name'    => Setting::get('store_name', config('app.name')),
+            'store_phone'   => Setting::get('store_phone'),
             'store_whatsapp' => Setting::get('whatsapp_number'),
-            'store_email' => Setting::get('store_email'),
+            'store_email'   => Setting::get('store_email'),
             'store_address' => Setting::get('store_address'),
-            'bank_name' => Setting::get('bank_name'),
-            'bank_account_name' => Setting::get('bank_account_name'),
+
+            // Bank transfer
+            'bank_name'           => Setting::get('bank_name'),
+            'bank_account_name'   => Setting::get('bank_account_name'),
             'bank_account_number' => Setting::get('bank_account_number'),
-            'bank_branch' => Setting::get('bank_branch'),
-            'shipping_fee' => Setting::get('shipping_fee', '0'),
+            'bank_branch'         => Setting::get('bank_branch'),
+
+            // Shipping
+            'shipping_fee'           => Setting::get('shipping_fee', '0'),
             'free_shipping_threshold' => Setting::get('free_shipping_threshold'),
-            'payhere_merchant_id' => Setting::get('payhere_merchant_id'),
+
+            // PayHere
+            'payhere_merchant_id'     => Setting::get('payhere_merchant_id'),
             'payhere_merchant_secret' => Setting::get('payhere_merchant_secret'),
-            'payhere_mode' => Setting::get('payhere_mode', 'sandbox'),
+            'payhere_mode'            => Setting::get('payhere_mode', 'sandbox'),
+
+            // Page content
+            'about_tagline'    => Setting::get('about_tagline'),
+            'about_story'      => Setting::get('about_story'),
+            'business_hours'   => Setting::get('business_hours'),
+            'refund_days'      => Setting::get('refund_days', '7'),
         ]);
     }
 
@@ -73,18 +89,17 @@ class ManageSettings extends Page implements HasForms
                             ->label('Store address')
                             ->columnSpanFull(),
                     ]),
+
                 Section::make('Bank transfer details')
                     ->description('Shown to customers who choose Bank Transfer at checkout.')
                     ->columns(2)
                     ->components([
                         TextInput::make('bank_name'),
-                        TextInput::make('bank_account_name')
-                            ->label('Account name'),
-                        TextInput::make('bank_account_number')
-                            ->label('Account number'),
-                        TextInput::make('bank_branch')
-                            ->label('Branch'),
+                        TextInput::make('bank_account_name')->label('Account name'),
+                        TextInput::make('bank_account_number')->label('Account number'),
+                        TextInput::make('bank_branch')->label('Branch'),
                     ]),
+
                 Section::make('Shipping')
                     ->columns(2)
                     ->components([
@@ -98,8 +113,9 @@ class ManageSettings extends Page implements HasForms
                             ->numeric()
                             ->prefix('Rs.'),
                     ]),
+
                 Section::make('PayHere payment gateway')
-                    ->description('Merchant credentials from your PayHere account.')
+                    ->description('Merchant credentials from your PayHere account (payhere.lk → Merchant → API).')
                     ->columns(2)
                     ->components([
                         TextInput::make('payhere_merchant_id')
@@ -110,26 +126,42 @@ class ManageSettings extends Page implements HasForms
                             ->revealable(),
                         Select::make('payhere_mode')
                             ->label('Mode')
-                            ->options([
-                                'sandbox' => 'Sandbox',
-                                'live' => 'Live',
-                            ])
+                            ->options(['sandbox' => 'Sandbox (testing)', 'live' => 'Live'])
                             ->required(),
+                    ]),
+
+                Section::make('Page content')
+                    ->description('Text shown on the About, Contact, and Refund Policy pages.')
+                    ->components([
+                        TextInput::make('about_tagline')
+                            ->label('About page — tagline')
+                            ->placeholder("Sri Lanka's trusted source for premium gym & sports nutrition")
+                            ->columnSpanFull(),
+                        Textarea::make('about_story')
+                            ->label('About page — our story')
+                            ->helperText('Each paragraph on a new line. Leave blank to use the default text.')
+                            ->rows(6)
+                            ->columnSpanFull(),
+                        Textarea::make('business_hours')
+                            ->label('Business hours (shown on Contact page)')
+                            ->placeholder("Monday – Saturday: 8:00 AM – 7:00 PM\nSunday: 9:00 AM – 5:00 PM")
+                            ->rows(3)
+                            ->columnSpanFull(),
+                        TextInput::make('refund_days')
+                            ->label('Return window (days)')
+                            ->helperText('Number of days customers have to request a return.')
+                            ->numeric()
+                            ->suffix('days'),
                     ]),
             ]);
     }
 
     public function save(): void
     {
-        $keyMap = ['store_whatsapp' => 'whatsapp_number'];
-
         foreach ($this->form->getState() as $key => $value) {
-            Setting::set($keyMap[$key] ?? $key, $value);
+            Setting::set(self::KEY_MAP[$key] ?? $key, $value);
         }
 
-        Notification::make()
-            ->title('Settings saved')
-            ->success()
-            ->send();
+        Notification::make()->title('Settings saved')->success()->send();
     }
 }

@@ -1,13 +1,20 @@
+@php
+    $tagline   = setting('about_tagline', "Sri Lanka's trusted source for premium gym & sports nutrition");
+    $storyRaw  = setting('about_story');
+    $storyDefault = "Supplement Factory was born out of a simple frustration: genuine, high-quality sports nutrition was hard to find in Sri Lanka, and what was available was either overpriced or of questionable authenticity. We set out to change that.\n\nBased in Galle, we source directly from trusted manufacturers and distributors so every product you receive is 100% authentic — the same formula you'd find in any international supplement store, at a price that makes sense for Sri Lankan athletes and fitness enthusiasts.\n\nWhether you're a competitive bodybuilder, a weekend warrior, or just starting your fitness journey, we have the right products, the right advice, and the right prices to support your goals.";
+    $storyParagraphs = array_filter(explode("\n", $storyRaw ?: $storyDefault));
+@endphp
+
 <x-layouts.storefront
     title="About Us"
-    description="Learn about Supplement Factory — Sri Lanka's trusted source for premium gym and sports nutrition supplements since our founding in Galle."
+    :description="'Learn about ' . config('app.name') . ' — ' . $tagline"
     :canonical="route('about')"
 >
     {{-- Hero --}}
     <div class="bg-emerald-700 text-white">
         <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16 text-center">
-            <h1 class="text-4xl font-bold tracking-tight">About Supplement Factory</h1>
-            <p class="mt-4 text-lg text-emerald-100">Sri Lanka's trusted home for premium gym &amp; sports nutrition</p>
+            <h1 class="text-4xl font-bold tracking-tight">About {{ setting('store_name', config('app.name')) }}</h1>
+            <p class="mt-4 text-lg text-emerald-100">{{ $tagline }}</p>
         </div>
     </div>
 
@@ -17,20 +24,11 @@
         <section>
             <h2 class="text-2xl font-bold text-gray-900">Our Story</h2>
             <div class="mt-4 space-y-4 text-gray-600 leading-relaxed">
-                <p>
-                    Supplement Factory was born out of a simple frustration: genuine, high-quality sports nutrition
-                    was hard to find in Sri Lanka, and what was available was either overpriced or of questionable
-                    authenticity. We set out to change that.
-                </p>
-                <p>
-                    Based in Galle, we source directly from trusted manufacturers and distributors so every product
-                    you receive is 100% authentic — the same formula you'd find in any international supplement store,
-                    at a price that makes sense for Sri Lankan athletes and fitness enthusiasts.
-                </p>
-                <p>
-                    Whether you're a competitive bodybuilder, a weekend warrior, or just starting your fitness
-                    journey, we have the right products, the right advice, and the right prices to support your goals.
-                </p>
+                @foreach ($storyParagraphs as $para)
+                    @if (trim($para))
+                        <p>{{ trim($para) }}</p>
+                    @endif
+                @endforeach
             </div>
         </section>
 
@@ -72,7 +70,7 @@
         <section>
             <h2 class="text-2xl font-bold text-gray-900">Find Us</h2>
             <div class="mt-4 rounded-lg border border-gray-200 bg-white p-6 text-sm text-gray-600 space-y-1">
-                <p class="font-semibold text-gray-900">Supplement Factory</p>
+                <p class="font-semibold text-gray-900">{{ setting('store_name', config('app.name')) }}</p>
                 <p>{{ setting('store_address', '220, Colombo Road, Mahamodara, Galle, Sri Lanka') }}</p>
                 @if (setting('store_phone'))
                     <p>Phone: <a href="tel:{{ setting('store_phone') }}" class="text-emerald-600 hover:underline">{{ setting('store_phone') }}</a></p>
@@ -83,7 +81,6 @@
             </div>
         </section>
 
-        {{-- CTA --}}
         <div class="text-center pt-4">
             <a href="{{ route('shop.index') }}" class="inline-block rounded-md bg-emerald-600 px-8 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors">
                 Shop Now

@@ -1,3 +1,4 @@
+@php $refundDays = (int) setting('refund_days', 7); @endphp
 <x-layouts.storefront
     title="Refund & Return Policy"
     description="Supplement Factory's refund and return policy. Learn how to return products and get a refund or exchange."
@@ -19,7 +20,7 @@
 
             <section>
                 <h2 class="text-lg font-semibold text-gray-900">2. Return Eligibility</h2>
-                <p class="mt-2">You may return a product within <strong>7 days</strong> of delivery if:</p>
+                <p class="mt-2">You may return a product within <strong>{{ $refundDays }} days</strong> of delivery if:</p>
                 <ul class="mt-2 list-disc list-inside space-y-1">
                     <li>The product is <strong>sealed and unopened</strong> in its original packaging.</li>
                     <li>The product is <strong>damaged or defective</strong> upon arrival.</li>
@@ -42,7 +43,7 @@
                 <h2 class="text-lg font-semibold text-gray-900">4. How to Initiate a Return</h2>
                 <p class="mt-2">To request a return:</p>
                 <ol class="mt-2 list-decimal list-inside space-y-2">
-                    <li>Contact us within 7 days of receiving your order via
+                    <li>Contact us within {{ $refundDays }} days of receiving your order via
                         @if (setting('whatsapp_number'))
                             <a href="https://wa.me/{{ setting('whatsapp_number') }}" class="text-emerald-600 hover:underline">WhatsApp</a> or
                         @endif

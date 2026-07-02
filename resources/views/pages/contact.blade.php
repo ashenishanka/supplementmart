@@ -67,9 +67,12 @@
 
         </div>
 
+        @php
+            $hours = setting('business_hours', "Monday – Saturday: 8:00 AM – 7:00 PM\nSunday: 9:00 AM – 5:00 PM");
+        @endphp
         <div class="mt-10 rounded-lg border border-emerald-100 bg-emerald-50 p-6 text-sm text-emerald-800">
             <p class="font-semibold">Business Hours</p>
-            <p class="mt-1 text-emerald-700">Monday – Saturday: 8:00 AM – 7:00 PM<br>Sunday: 9:00 AM – 5:00 PM</p>
+            <p class="mt-1 text-emerald-700">{!! nl2br(e($hours)) !!}</p>
         </div>
 
     </div>
