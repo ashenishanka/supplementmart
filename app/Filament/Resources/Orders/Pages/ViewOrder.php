@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Orders\Pages;
 
 use App\Filament\Resources\Orders\OrderResource;
+use App\Mail\OrderProcessingMail;
 use App\Mail\OrderShippedMail;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
@@ -29,7 +30,13 @@ class ViewOrder extends ViewRecord
                 ->requiresConfirmation()
                 ->action(function (): void {
                     $this->record->update(['status' => 'processing']);
-                    Notification::make()->title('Order marked as Processing.')->success()->send();
+                    try {
+                        Mail::to($this->record->customer_email)
+                            ->send(new OrderProcessingMail($this->record->load('items')));
+                    } catch (\Throwable) {
+                        // Email failure must not block status update
+                    }
+                    Notification::make()->title('Order marked as Processing. Customer notified.')->success()->send();
                     $this->redirect($this->getResource()::getUrl('view', ['record' => $this->record]));
                 }),
 
