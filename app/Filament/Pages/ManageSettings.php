@@ -7,6 +7,7 @@ use BackedEnum;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Notifications\Notification;
@@ -34,6 +35,9 @@ class ManageSettings extends Page implements HasForms
     public function mount(): void
     {
         $this->form->fill([
+            // Site mode
+            'maintenance_mode' => (bool) Setting::get('maintenance_mode', false),
+
             // Store info
             'store_name'    => Setting::get('store_name', config('app.name')),
             'store_phone'   => Setting::get('store_phone'),
@@ -69,6 +73,16 @@ class ManageSettings extends Page implements HasForms
         return $schema
             ->statePath('data')
             ->components([
+                Section::make('Site mode')
+                    ->description('When maintenance mode is ON, visitors see a "We\'ll be back soon" page. Admins can still browse the full site normally.')
+                    ->components([
+                        Toggle::make('maintenance_mode')
+                            ->label('Maintenance mode')
+                            ->helperText('Turn ON while updating the site. Turn OFF when ready to go live.')
+                            ->onColor('danger')
+                            ->offColor('success'),
+                    ]),
+
                 Section::make('Store information')
                     ->columns(2)
                     ->components([
