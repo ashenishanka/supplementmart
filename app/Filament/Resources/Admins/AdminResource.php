@@ -26,7 +26,7 @@ class AdminResource extends Resource
 
     protected static ?string $navigationLabel = 'Admins';
 
-    protected static ?string $navigationGroup = 'System';
+    protected static \UnitEnum|string|null $navigationGroup = 'System';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShieldCheck;
 

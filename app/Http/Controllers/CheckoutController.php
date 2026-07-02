@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\OrderConfirmationMail;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
@@ -125,6 +127,12 @@ class CheckoutController extends Controller
         });
 
         cart()->clear();
+
+        try {
+            Mail::to($order->customer_email)->send(new OrderConfirmationMail($order->load('items')));
+        } catch (\Throwable) {
+            // Mail failure must not break the order flow
+        }
 
         return redirect()->route('checkout.confirmation', $order->order_number);
     }
