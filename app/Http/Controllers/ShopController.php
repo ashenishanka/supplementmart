@@ -26,7 +26,9 @@ class ShopController extends Controller
             }
         }
 
-        if ($request->filled('brands')) {
+        $showBrandFilter = (bool) setting('show_brand_filter', true);
+
+        if ($showBrandFilter && $request->filled('brands')) {
             $query->whereHas('brand', function ($q) use ($request) {
                 $q->whereIn('slug', (array) $request->input('brands'));
             });
@@ -58,8 +60,10 @@ class ShopController extends Controller
         $products = $query->paginate(12)->withQueryString();
 
         $categories = Category::where('is_active', true)->orderBy('sort_order')->get();
-        $brands = Brand::where('is_active', true)->orderBy('name')->get();
+        $brands = $showBrandFilter
+            ? Brand::where('is_active', true)->orderBy('name')->get()
+            : collect();
 
-        return view('shop.index', compact('products', 'categories', 'brands', 'activeCategory'));
+        return view('shop.index', compact('products', 'categories', 'brands', 'activeCategory', 'showBrandFilter'));
     }
 }

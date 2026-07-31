@@ -62,6 +62,9 @@ class ManageSettings extends Page implements HasForms
             'payhere_live_merchant_id'        => Setting::get('payhere_live_merchant_id'),
             'payhere_live_merchant_secret'    => Setting::get('payhere_live_merchant_secret'),
 
+            // Shop
+            'show_brand_filter' => (bool) Setting::get('show_brand_filter', true),
+
             // Page content
             'about_tagline'    => Setting::get('about_tagline'),
             'about_story'      => Setting::get('about_story'),
@@ -158,6 +161,14 @@ class ManageSettings extends Page implements HasForms
                             ->password()
                             ->revealable()
                             ->helperText('From payhere.lk'),
+                    ]),
+
+                Section::make('Shop')
+                    ->description('Control which filters are shown on the shop page.')
+                    ->components([
+                        Toggle::make('show_brand_filter')
+                            ->label('Show brand filter')
+                            ->helperText('When OFF, the Brands filter sidebar is hidden from the shop page.'),
                     ]),
 
                 Section::make('Page content')

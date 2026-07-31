@@ -30,6 +30,7 @@
                         </ul>
                     </div>
 
+                    @if ($showBrandFilter)
                     <div>
                         <h3 class="text-sm font-semibold text-gray-900">Brands</h3>
                         <ul class="mt-3 space-y-2 text-sm">
@@ -48,6 +49,7 @@
                             @endforeach
                         </ul>
                     </div>
+                    @endif
 
                     <div>
                         <h3 class="text-sm font-semibold text-gray-900">Price (LKR)</h3>
