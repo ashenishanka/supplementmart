@@ -4,6 +4,7 @@ use App\Http\Controllers\Account\OrderController as AccountOrderController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CouponController;
+use App\Http\Controllers\DeployController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PayHereController;
 use App\Http\Controllers\ProductController;
@@ -14,6 +15,8 @@ use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Route;
+
+Route::match(['get', 'post'], '/deploy', DeployController::class)->name('deploy');
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
