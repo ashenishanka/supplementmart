@@ -13,7 +13,6 @@ class Coupon extends Model
         return [
             'value'            => 'decimal:2',
             'min_order_amount' => 'decimal:2',
-            'discount_amount'  => 'decimal:2',
             'expires_at'       => 'datetime',
             'is_active'        => 'boolean',
         ];
