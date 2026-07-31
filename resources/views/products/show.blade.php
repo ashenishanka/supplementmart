@@ -26,6 +26,7 @@
     :title="$product->meta_title ?? $product->name"
     :description="$productDesc"
     :og-image="$productOgImage"
+    og-type="product"
     :canonical="route('products.show', $product->slug)"
 >
     <x-slot name="head">
@@ -159,6 +160,120 @@
                 <p class="mt-4 text-gray-600 whitespace-pre-line">{{ $product->description }}</p>
             </div>
         @endif
+
+        {{-- Reviews --}}
+        <div class="mt-16" id="reviews">
+            <div class="flex items-center gap-4 mb-6">
+                <h2 class="text-xl font-bold text-gray-900">Customer Reviews</h2>
+                @if ($product->approvedReviews->isNotEmpty())
+                    <div class="flex items-center gap-1.5">
+                        @php $avg = round($product->approvedReviews->avg('rating'), 1); @endphp
+                        <div class="flex text-amber-400 text-lg">
+                            @for ($i = 1; $i <= 5; $i++)
+                                @if ($i <= $avg)
+                                    <span>★</span>
+                                @elseif ($i - 0.5 <= $avg)
+                                    <span class="opacity-60">★</span>
+                                @else
+                                    <span class="text-gray-300">★</span>
+                                @endif
+                            @endfor
+                        </div>
+                        <span class="text-sm text-gray-500">{{ $avg }} / 5 ({{ $product->approvedReviews->count() }} {{ Str::plural('review', $product->approvedReviews->count()) }})</span>
+                    </div>
+                @endif
+            </div>
+
+            @if (session('review_success'))
+                <div class="mb-4 rounded-md bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800">
+                    {{ session('review_success') }}
+                </div>
+            @endif
+            @if (session('review_error'))
+                <div class="mb-4 rounded-md bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+                    {{ session('review_error') }}
+                </div>
+            @endif
+
+            @if ($product->approvedReviews->isNotEmpty())
+                <div class="space-y-6 mb-10">
+                    @foreach ($product->approvedReviews as $review)
+                        <div class="border-b border-gray-100 pb-6">
+                            <div class="flex items-center justify-between gap-4">
+                                <div>
+                                    <span class="font-medium text-gray-900">{{ $review->name }}</span>
+                                    <span class="ml-2 text-xs text-gray-400">{{ $review->created_at->diffForHumans() }}</span>
+                                </div>
+                                <div class="flex text-amber-400">
+                                    @for ($i = 1; $i <= 5; $i++)
+                                        <span>{{ $i <= $review->rating ? '★' : '☆' }}</span>
+                                    @endfor
+                                </div>
+                            </div>
+                            @if ($review->title)
+                                <p class="mt-1 font-medium text-gray-800">{{ $review->title }}</p>
+                            @endif
+                            <p class="mt-1 text-sm text-gray-600">{{ $review->body }}</p>
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <p class="text-sm text-gray-500 mb-8">No reviews yet. Be the first to leave one!</p>
+            @endif
+
+            {{-- Write a review --}}
+            <div class="rounded-lg border border-gray-200 bg-white p-6 max-w-xl">
+                <h3 class="text-base font-semibold text-gray-900 mb-4">Write a Review</h3>
+                <form action="{{ route('products.reviews.store', $product->slug) }}" method="POST" class="space-y-4">
+                    @csrf
+                    {{-- Star rating --}}
+                    <div x-data="{ rating: {{ old('rating', 0) }} }">
+                        <label class="block text-sm font-medium text-gray-900 mb-1">Rating <span class="text-red-500">*</span></label>
+                        <div class="flex gap-1 text-2xl cursor-pointer">
+                            @for ($i = 1; $i <= 5; $i++)
+                                <button type="button" @click="rating = {{ $i }}"
+                                        :class="rating >= {{ $i }} ? 'text-amber-400' : 'text-gray-300'"
+                                        class="transition-colors hover:text-amber-400">★</button>
+                            @endfor
+                        </div>
+                        <input type="hidden" name="rating" :value="rating">
+                        @error('rating') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-900">Name <span class="text-red-500">*</span></label>
+                            <input type="text" name="name" value="{{ old('name', auth()->user()->name ?? '') }}" required
+                                   class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-emerald-500 focus:ring-emerald-500">
+                            @error('name') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-900">Email <span class="text-red-500">*</span></label>
+                            <input type="email" name="email" value="{{ old('email', auth()->user()->email ?? '') }}" required
+                                   class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-emerald-500 focus:ring-emerald-500">
+                            @error('email') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-900">Review title</label>
+                        <input type="text" name="title" value="{{ old('title') }}" placeholder="e.g. Great product!"
+                               class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-emerald-500 focus:ring-emerald-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-900">Review <span class="text-red-500">*</span></label>
+                        <textarea name="body" rows="4" required placeholder="Share your experience with this product…"
+                                  class="mt-1 w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-emerald-500 focus:ring-emerald-500">{{ old('body') }}</textarea>
+                        @error('body') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                    </div>
+
+                    <button type="submit" class="rounded-md bg-emerald-600 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
+                        Submit Review
+                    </button>
+                </form>
+            </div>
+        </div>
 
         @if ($relatedProducts->isNotEmpty())
             <div class="mt-16">

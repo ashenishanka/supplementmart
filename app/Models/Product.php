@@ -59,6 +59,24 @@ class Product extends Model
         return $this->hasMany(ProductVariant::class);
     }
 
+    /** @return HasMany<ProductReview, $this> */
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(ProductReview::class);
+    }
+
+    /** @return HasMany<ProductReview, $this> */
+    public function approvedReviews(): HasMany
+    {
+        return $this->hasMany(ProductReview::class)->where('is_approved', true)->latest();
+    }
+
+    public function getAverageRatingAttribute(): ?float
+    {
+        $avg = $this->approvedReviews()->avg('rating');
+        return $avg ? round((float) $avg, 1) : null;
+    }
+
     public function getCurrentPriceAttribute(): string
     {
         return $this->sale_price ?? $this->price;

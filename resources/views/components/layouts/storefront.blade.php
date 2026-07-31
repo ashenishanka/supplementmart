@@ -2,6 +2,7 @@
     'title'       => null,
     'description' => null,
     'ogImage'     => null,
+    'ogType'      => 'website',
     'canonical'   => null,
 ])
 @php
@@ -23,7 +24,7 @@
         <link rel="canonical" href="{{ $canonicalUrl }}">
 
         {{-- Open Graph --}}
-        <meta property="og:type"        content="website">
+        <meta property="og:type"        content="{{ $ogType }}">
         <meta property="og:site_name"   content="{{ $siteTitle }}">
         <meta property="og:title"       content="{{ $pageTitle }}">
         <meta property="og:description" content="{{ $metaDesc }}">

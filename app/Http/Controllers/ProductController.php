@@ -8,7 +8,7 @@ class ProductController extends Controller
 {
     public function show(string $slug)
     {
-        $product = Product::with(['images', 'variants', 'brand', 'category'])
+        $product = Product::with(['images', 'variants', 'brand', 'category', 'approvedReviews'])
             ->where('slug', $slug)
             ->where('is_active', true)
             ->firstOrFail();
