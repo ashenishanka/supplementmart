@@ -7,6 +7,7 @@ use App\Models\ProductReview;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Facades\Schema as DbSchema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Actions\Action;
 use Filament\Tables\Actions\BulkActionGroup;
@@ -30,6 +31,9 @@ class ReviewResource extends Resource
 
     public static function getNavigationBadge(): ?string
     {
+        if (! DbSchema::hasTable('product_reviews')) {
+            return null;
+        }
         $pending = ProductReview::where('is_approved', false)->count();
         return $pending > 0 ? (string) $pending : null;
     }
