@@ -1,7 +1,7 @@
 @php
     $tagline   = setting('about_tagline', "Sri Lanka's trusted source for premium gym & sports nutrition");
     $storyRaw  = setting('about_story');
-    $storyDefault = "Supplement Factory was born out of a simple frustration: genuine, high-quality sports nutrition was hard to find in Sri Lanka, and what was available was either overpriced or of questionable authenticity. We set out to change that.\n\nBased in Galle, we source directly from trusted manufacturers and distributors so every product you receive is 100% authentic — the same formula you'd find in any international supplement store, at a price that makes sense for Sri Lankan athletes and fitness enthusiasts.\n\nWhether you're a competitive bodybuilder, a weekend warrior, or just starting your fitness journey, we have the right products, the right advice, and the right prices to support your goals.";
+    $storyDefault = config('app.name') . " was born out of a simple frustration: genuine, high-quality sports nutrition was hard to find in Sri Lanka, and what was available was either overpriced or of questionable authenticity. We set out to change that.\n\nBased in Galle, we source directly from trusted manufacturers and distributors so every product you receive is 100% authentic — the same formula you'd find in any international supplement store, at a price that makes sense for Sri Lankan athletes and fitness enthusiasts.\n\nWhether you're a competitive bodybuilder, a weekend warrior, or just starting your fitness journey, we have the right products, the right advice, and the right prices to support your goals.";
     $storyParagraphs = array_filter(explode("\n", $storyRaw ?: $storyDefault));
 @endphp
 

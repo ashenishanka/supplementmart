@@ -1,6 +1,6 @@
 <x-layouts.storefront
     title="Contact Us"
-    description="Get in touch with Supplement Factory. Call, WhatsApp, or email us — we're happy to help with product advice, orders, and delivery questions."
+    description="Get in touch with {{ config('app.name') }}. Call, WhatsApp, or email us — we're happy to help with product advice, orders, and delivery questions."
     :canonical="route('contact')"
 >
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-14">

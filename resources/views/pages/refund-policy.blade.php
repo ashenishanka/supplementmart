@@ -1,7 +1,7 @@
 @php $refundDays = (int) setting('refund_days', 7); @endphp
 <x-layouts.storefront
     title="Refund & Return Policy"
-    description="Supplement Factory's refund and return policy. Learn how to return products and get a refund or exchange."
+    description="{{ config('app.name') }}'s refund and return policy. Learn how to return products and get a refund or exchange."
     :canonical="route('refund-policy')"
 >
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-14">
@@ -13,7 +13,7 @@
 
             <section>
                 <h2 class="text-lg font-semibold text-gray-900">1. Our Commitment</h2>
-                <p class="mt-2">We want you to be completely satisfied with every purchase from Supplement Factory.
+                <p class="mt-2">We want you to be completely satisfied with every purchase from {{ config('app.name') }}.
                 If you are not happy with your order for any reason, please contact us within the timeframe
                 described below and we will do our best to resolve the issue.</p>
             </section>
