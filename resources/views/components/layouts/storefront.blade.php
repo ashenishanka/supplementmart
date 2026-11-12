@@ -214,7 +214,9 @@
                     <ul class="mt-3 space-y-2 text-sm">
                         <li><a href="{{ route('about') }}" class="text-gray-400 hover:text-white">About Us</a></li>
                         <li><a href="{{ route('contact') }}" class="text-gray-400 hover:text-white">Contact</a></li>
-                        <li><a href="{{ route('refund-policy') }}" class="text-gray-400 hover:text-white">Refund Policy</a></li>
+                        <li><a href="{{ route('refund-policy') }}" class="text-gray-400 hover:text-white">Refund &amp; Return Policy</a></li>
+                        <li><a href="{{ route('privacy-policy') }}" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                        <li><a href="{{ route('terms') }}" class="text-gray-400 hover:text-white">Terms &amp; Conditions</a></li>
                     </ul>
                 </div>
             </div>

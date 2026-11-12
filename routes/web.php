@@ -27,6 +27,9 @@ Route::get('/sitemap.xml', function () {
     $lines   = [];
     $lines[] = $url(url('/'), '1.0', 'daily');
     $lines[] = $url(route('shop.index'), '0.9', 'daily');
+    foreach (['about', 'contact', 'refund-policy', 'privacy-policy', 'terms'] as $page) {
+        $lines[] = $url(route($page), '0.3', 'monthly');
+    }
 
     foreach (Category::where('is_active', true)->get() as $c) {
         $lines[] = $url(route('shop.index', ['category' => $c->slug]), '0.8', 'weekly');
@@ -55,6 +58,10 @@ Route::delete('/cart/{key}', [CartController::class, 'destroy'])->name('cart.des
 Route::view('/about', 'pages.about')->name('about');
 Route::view('/contact', 'pages.contact')->name('contact');
 Route::view('/refund-policy', 'pages.refund-policy')->name('refund-policy');
+Route::redirect('/return-policy', '/refund-policy', 301);
+Route::view('/privacy-policy', 'pages.privacy-policy')->name('privacy-policy');
+Route::view('/terms-and-conditions', 'pages.terms')->name('terms');
+Route::redirect('/terms', '/terms-and-conditions', 301);
 
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
 Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');

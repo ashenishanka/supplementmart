@@ -215,8 +215,18 @@
                         </div>
                     </dl>
 
+                    <label class="mt-6 flex items-start gap-2 text-sm text-gray-600">
+                        <input type="checkbox" name="accept_terms" value="1" required @checked(old('accept_terms'))
+                               class="mt-0.5 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
+                        <span>I have read and agree to the
+                            <a href="{{ route('terms') }}" target="_blank" class="text-emerald-600 hover:underline">Terms &amp; Conditions</a>,
+                            <a href="{{ route('privacy-policy') }}" target="_blank" class="text-emerald-600 hover:underline">Privacy Policy</a> and
+                            <a href="{{ route('refund-policy') }}" target="_blank" class="text-emerald-600 hover:underline">Refund &amp; Return Policy</a>.</span>
+                    </label>
+                    @error('accept_terms') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+
                     <button type="submit"
-                            class="mt-6 block w-full rounded-md bg-emerald-600 px-6 py-3 text-center text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2">
+                            class="mt-4 block w-full rounded-md bg-emerald-600 px-6 py-3 text-center text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2">
                         Place Order
                     </button>
                 </div>

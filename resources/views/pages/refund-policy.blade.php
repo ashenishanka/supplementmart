@@ -7,7 +7,7 @@
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-14">
 
         <h1 class="text-3xl font-bold text-gray-900">Refund &amp; Return Policy</h1>
-        <p class="mt-2 text-sm text-gray-400">Last updated: {{ now()->format('d F Y') }}</p>
+        <p class="mt-2 text-sm text-gray-400">Last updated: 12 November 2026</p>
 
         <div class="mt-8 space-y-8 text-gray-600 leading-relaxed">
 
@@ -64,6 +64,7 @@
                 <h2 class="text-lg font-semibold text-gray-900">5. Refunds</h2>
                 <p class="mt-2">Approved refunds will be processed within <strong>5–7 business days</strong> after we receive the returned product. Refunds are issued via the original payment method:</p>
                 <ul class="mt-2 list-disc list-inside space-y-1">
+                    <li><strong>Card / online payments (PayHere):</strong> refunded to the same card or account used for payment. Depending on your bank, it may take a further 5–10 business days for the refund to appear on your statement.</li>
                     <li><strong>Bank Transfer orders:</strong> refunded to the same bank account.</li>
                     <li><strong>Cash on Delivery orders:</strong> refunded via bank transfer (you will need to provide your account details).</li>
                 </ul>
@@ -78,17 +79,16 @@
             </section>
 
             <section>
-                <h2 class="text-lg font-semibold text-gray-900">7. Contact Us</h2>
+                <h2 class="text-lg font-semibold text-gray-900">7. Order Cancellations</h2>
+                <p class="mt-2">You can cancel your order free of charge at any time before it is dispatched by contacting us with your
+                order number. If you have already paid, you will receive a full refund using the method described in section 5.
+                Once an order has been dispatched it can no longer be cancelled, but you may return it under this policy.</p>
+            </section>
+
+            <section>
+                <h2 class="text-lg font-semibold text-gray-900">8. Contact Us</h2>
                 <p class="mt-2">For any questions about this policy, reach us at:</p>
-                <ul class="mt-2 space-y-1">
-                    @if (setting('store_phone'))
-                        <li>Phone: <a href="tel:{{ setting('store_phone') }}" class="text-emerald-600 hover:underline">{{ setting('store_phone') }}</a></li>
-                    @endif
-                    @if (setting('store_email'))
-                        <li>Email: <a href="mailto:{{ setting('store_email') }}" class="text-emerald-600 hover:underline">{{ setting('store_email') }}</a></li>
-                    @endif
-                    <li>Address: {{ setting('store_address', '220, Colombo Road, Mahamodara, Galle, Sri Lanka') }}</li>
-                </ul>
+                @include('pages.partials.policy-contact')
             </section>
 
         </div>

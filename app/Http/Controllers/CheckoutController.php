@@ -61,6 +61,9 @@ class CheckoutController extends Controller
             'payment_method' => ['required', Rule::in(array_filter(['cod', 'bank_transfer', $payhereEnabled ? 'payhere' : null]))],
             'coupon_code'    => ['nullable', 'string', 'max:50'],
             'notes'          => ['nullable', 'string', 'max:1000'],
+            'accept_terms'   => ['accepted'],
+        ], [
+            'accept_terms.accepted' => 'Please accept the Terms & Conditions, Privacy Policy and Refund & Return Policy to place your order.',
         ]);
 
         $items = cart()->items();
