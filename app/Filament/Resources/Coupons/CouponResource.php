@@ -35,6 +35,7 @@ class CouponResource extends Resource
     {
         return $schema->components([
             TextInput::make('code')
+                ->helperText('What customers type at checkout, e.g. SAVE10.')
                 ->label('Coupon Code')
                 ->required()
                 ->maxLength(50)
@@ -45,6 +46,7 @@ class CouponResource extends Resource
                 ->columnSpan(1),
 
             Select::make('type')
+                ->helperText('Percentage takes a % off the order. Fixed takes a set amount in rupees off.')
                 ->label('Discount Type')
                 ->options([
                     'percentage' => 'Percentage (%)',
@@ -54,6 +56,7 @@ class CouponResource extends Resource
                 ->columnSpan(1),
 
             TextInput::make('value')
+                ->helperText('Numbers only. For example, 10 means 10% off or Rs. 10 off, depending on the discount type.')
                 ->label('Discount Value')
                 ->numeric()
                 ->required()
@@ -62,6 +65,7 @@ class CouponResource extends Resource
                 ->columnSpan(1),
 
             TextInput::make('min_order_amount')
+                ->helperText('The order must be at least this much to use the coupon.')
                 ->label('Min. Order Amount (LKR)')
                 ->numeric()
                 ->nullable()
@@ -71,6 +75,7 @@ class CouponResource extends Resource
                 ->columnSpan(1),
 
             TextInput::make('max_uses')
+                ->helperText('Total number of times the coupon can be used, by all customers together.')
                 ->label('Max Uses')
                 ->numeric()
                 ->nullable()
@@ -80,12 +85,14 @@ class CouponResource extends Resource
                 ->columnSpan(1),
 
             DateTimePicker::make('expires_at')
+                ->helperText('The coupon stops working after this date and time.')
                 ->label('Expires At')
                 ->nullable()
                 ->placeholder('Never expires')
                 ->columnSpan(1),
 
             Toggle::make('is_active')
+                ->helperText('When OFF, customers cannot use this coupon.')
                 ->label('Active')
                 ->default(true)
                 ->columnSpanFull(),

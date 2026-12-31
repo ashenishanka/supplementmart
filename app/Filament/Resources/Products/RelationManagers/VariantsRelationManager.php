@@ -25,30 +25,37 @@ class VariantsRelationManager extends RelationManager
         return $schema
             ->components([
                 TextInput::make('name')
+                    ->helperText('The option customers choose, such as a size or flavour.')
                     ->placeholder('e.g. 1kg - Chocolate')
                     ->required(),
                 TextInput::make('sku')
+                    ->helperText('Your own stock code for this option, e.g. WHEY-1KG-CHOC.')
                     ->label('SKU')
                     ->required(),
                 TextInput::make('price')
+                    ->helperText('The normal price of this option, before any discount.')
                     ->label('Price (LKR)')
                     ->required()
                     ->numeric()
                     ->prefix('Rs.'),
                 TextInput::make('sale_price')
+                    ->helperText('Optional. The discounted price customers pay. Leave empty if not on sale.')
                     ->label('Sale price (LKR)')
                     ->numeric()
                     ->prefix('Rs.'),
                 TextInput::make('stock_quantity')
+                    ->helperText('How many of this option you have to sell. 0 shows as out of stock.')
                     ->label('Stock quantity')
                     ->required()
                     ->numeric()
                     ->default(0),
                 KeyValue::make('attributes')
+                    ->helperText('Optional details about this option, e.g. Attribute: Flavour, Value: Chocolate.')
                     ->keyLabel('Attribute')
                     ->valueLabel('Value')
                     ->columnSpanFull(),
                 Toggle::make('is_default')
+                    ->helperText('When ON, this option is already selected when the product page opens.')
                     ->label('Default variant')
                     ->default(false),
             ]);

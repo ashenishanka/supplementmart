@@ -29,6 +29,7 @@ class ImagesRelationManager extends RelationManager
                     ->directory('products')
                     ->required(),
                 TextInput::make('sort_order')
+                    ->helperText('Lower numbers show first. The first image is the main product photo.')
                     ->required()
                     ->numeric()
                     ->default(0),
